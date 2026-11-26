@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pulse Dashboard · Responsive Design Tokens Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar glass" aria-label="Sidebar">
+      <a class="brand" href="#"><span class="brand__dot"></span>Pulse</a>
+      <a href="#" aria-current="page">Overview</a>
+      <a href="#">Reports</a>
+      <a href="#">Teams</a>
+      <a href="#">Settings</a>
+    </aside>
+
+    <div>
+      <header class="topbar glass">
+        <div class="container">
+          <div class="flex flex--between topbar__inner">
+            <a class="brand" href="#"><span class="brand__dot"></span>Pulse</a>
+            <button class="btn" id="themeToggle" type="button" aria-label="Toggle dark and light theme">Toggle theme</button>
+          </div>
+          <nav class="nav" aria-label="Primary">
+            <a href="#" aria-current="page">Overview</a>
+            <a href="#">Reports</a>
+            <a href="#">Teams</a>
+            <a href="#">Settings</a>
+          </nav>
+        </div>
+      </header>
+
+      <main class="container main">
+        <div class="page-head">
+          <h1>Overview</h1>
+          <p>Design tokens, CSS Grid and Flexbox, resized across 320, 768, 1024 and 1440px.</p>
+        </div>
+
+        <section class="grid stats" aria-label="Key metrics">
+          <article class="card glass"><p class="card__title">Revenue</p><p class="card__value">₹4.2L</p><p class="card__delta delta--up">▲ 12.4%</p></article>
+          <article class="card glass"><p class="card__title">Users</p><p class="card__value">8,931</p><p class="card__delta delta--up">▲ 5.1%</p></article>
+          <article class="card glass"><p class="card__title">Orders</p><p class="card__value">1,204</p><p class="card__delta delta--down">▼ 2.3%</p></article>
+          <article class="card glass"><p class="card__title">Uptime</p><p class="card__value">99.9%</p><p class="card__delta delta--up">▲ 0.1%</p></article>
+        </section>
+
+        <section class="grid" aria-label="Charts and activity">
+          <article class="card glass col-8">
+            <div class="flex flex--between flex--wrap">
+              <h2>Weekly traffic</h2>
+              <span class="badge">Last 7 days</span>
+            </div>
+            <div class="bars" role="img" aria-label="Bar chart of weekly traffic">
+              <span style="--h:45%"></span><span style="--h:70%"></span><span style="--h:55%"></span>
+              <span style="--h:90%"></span><span style="--h:65%"></span><span style="--h:80%"></span><span style="--h:50%"></span>
+            </div>
+          </article>
+
+          <article class="card glass col-4">
+            <h2>Quick actions</h2>
+            <div class="grid" style="margin-top: var(--space-4); grid-template-columns: minmax(0,1fr);">
+              <button class="btn btn--primary" type="button">New report</button>
+              <button class="btn" type="button">Invite member</button>
+              <button class="btn" type="button">Export CSV</button>
+            </div>
+          </article>
+
+          <article class="card glass col-12">
+            <h2>Recent orders</h2>
+            <div class="table-wrap" style="margin-top: var(--space-4);">
+              <table>
+                <thead><tr><th>Order</th><th>Customer</th><th>Amount</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td>#1042</td><td>Ananya Shetty</td><td>₹1,250</td><td><span class="badge badge--ok">Paid</span></td></tr>
+                  <tr><td>#1041</td><td>Rohan Kamath</td><td>₹830</td><td><span class="badge badge--warn">Pending</span></td></tr>
+                  <tr><td>#1040</td><td>Divya Rao</td><td>₹2,400</td><td><span class="badge badge--ok">Paid</span></td></tr>
+                  <tr><td>#1039</td><td>Imran Khan</td><td>₹560</td><td><span class="badge badge--ok">Paid</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+      </main>
+
+      <footer class="footer container">Built with CSS custom properties · mobile-first</footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement, key = "theme";
+      try { var saved = localStorage.getItem(key); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        var isDark = root.getAttribute("data-theme") === "dark" ||
+          (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        var next = isDark ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        try { localStorage.setItem(key, next); } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>
